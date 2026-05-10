@@ -1,0 +1,62 @@
+<launch>
+    <!--
+      Launch only Follower2's distributed DKF node.
+      Use this file on the computer/robot responsible for Follower2.
+
+      Subscribed VRPN topics:
+        $(arg vrpn_ns)/Follower2/pose
+        $(arg vrpn_ns)/Follower2/twist
+        and neighbor pose/twist topics listed in neighbor_names.
+
+      Published estimated pose:
+        /follower2_dkf/pose_hat
+        /follower2_dkf/x_hat
+        /follower2_dkf/y_hat
+        /follower2_dkf/f_hat
+
+      Legacy scalar topics:
+        /x_3_hat /y_3_hat /f_3_hat
+    -->
+    <arg name="vrpn_ns" default="/vrpn_client_node" />
+    <arg name="world_frame" default="map" />
+    <arg name="loop_rate" default="10.0" />
+    <arg name="default_dt" default="0.1" />
+
+    <arg name="var_q_xy" default="0.01" />
+    <arg name="var_q_yaw" default="0.01" />
+    <arg name="var_r_xy" default="0.10" />
+    <arg name="var_r_yaw" default="0.10" />
+    <arg name="init_cov" default="0.01" />
+
+    <arg name="publish_legacy_topics" default="true" />
+    <arg name="enable_csv" default="true" />
+    <arg name="debug_print" default="true" />
+    <arg name="debug_period" default="1.0" />
+
+
+    <!-- Full-neighbor setting for Follower2. Modify this arg if you want a local topology. -->
+    <arg name="neighbor_names" default="Leader,Follower1,Follower3,Follower4,Follower5" />
+    <arg name="csv_path" default="/home/wheeltec/wheeltec_robot/data_dkf_Follower2.csv" />
+
+    <group ns="follower2_dkf">
+        <node pkg="distributed_dkf_5f" type="distributed_dkf_node" name="distributed_dkf" output="screen">
+            <param name="self_name" value="Follower2" />
+            <param name="robot_number" value="3" />
+            <param name="neighbor_names" value="$(arg neighbor_names)" />
+            <param name="vrpn_ns" value="$(arg vrpn_ns)" />
+            <param name="world_frame" value="$(arg world_frame)" />
+            <param name="loop_rate" value="$(arg loop_rate)" />
+            <param name="default_dt" value="$(arg default_dt)" />
+            <param name="var_q_xy" value="$(arg var_q_xy)" />
+            <param name="var_q_yaw" value="$(arg var_q_yaw)" />
+            <param name="var_r_xy" value="$(arg var_r_xy)" />
+            <param name="var_r_yaw" value="$(arg var_r_yaw)" />
+            <param name="init_cov" value="$(arg init_cov)" />
+            <param name="publish_legacy_topics" value="$(arg publish_legacy_topics)" />
+            <param name="enable_csv" value="$(arg enable_csv)" />
+            <param name="csv_path" value="$(arg csv_path)" />
+            <param name="debug_print" value="$(arg debug_print)" />
+            <param name="debug_period" value="$(arg debug_period)" />
+        </node>
+    </group>
+</launch>

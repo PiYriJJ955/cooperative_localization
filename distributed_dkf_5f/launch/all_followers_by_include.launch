@@ -1,0 +1,8 @@
+<launch>
+    <!-- Optional aggregate launch: includes one launch file for each follower. -->
+    <include file="$(find distributed_dkf_5f)/launch/follower1_dkf.launch" />
+    <include file="$(find distributed_dkf_5f)/launch/follower2_dkf.launch" />
+    <include file="$(find distributed_dkf_5f)/launch/follower3_dkf.launch" />
+    <include file="$(find distributed_dkf_5f)/launch/follower4_dkf.launch" />
+    <include file="$(find distributed_dkf_5f)/launch/follower5_dkf.launch" />
+</launch>
